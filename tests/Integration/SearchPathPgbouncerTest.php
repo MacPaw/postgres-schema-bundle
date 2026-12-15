@@ -416,8 +416,10 @@ final class SearchPathPgbouncerTest extends TestCase
     private function resetServerSessions(): void
     {
         $direct = DriverManager::getConnection(self::params('DIRECT_DATABASE_URL'));
+        // Wait up to 5 s for each backend to exit: without a timeout pg_terminate_backend only sends the signal,
+        // and PgBouncer can hand the next client a server connection that dies during its first query.
         $direct->executeQuery(
-            'SELECT pg_terminate_backend(pid) FROM pg_stat_activity'
+            'SELECT pg_terminate_backend(pid, 5000) FROM pg_stat_activity'
             . ' WHERE datname = current_database() AND pid <> pg_backend_pid() AND backend_type = ?',
             ['client backend'],
         );
