@@ -172,6 +172,7 @@ jobs:
             echo "[postgres-schema-bundle] (PHP ${MATRIX_PHP}, Symfony ${MATRIX_SYMFONY}) ${STATUS_ICON} ${ANALYZE_TEXT}"
             echo "${STATUS_TEXT}"
           } > coverage-comment.md
+          cat coverage-comment.md >> "${GITHUB_STEP_SUMMARY}"
         env:
           MATRIX_PHP: ${{ matrix.php }}
           MATRIX_SYMFONY: ${{ matrix.symfony-versions }}
@@ -214,8 +215,12 @@ jobs:
         with:
           name: coverage-comment
 
+      # The MacPaw IP allow list can block GitHub-hosted runners from the comments API.
+      # This repository is public, so the self-hosted ltsh runners do not accept its jobs.
+      # The coverage text is in the run job summary either way, and the coverage gate is the run job.
       - name: Create code coverage comment
         if: steps.download.outcome == 'success'
+        continue-on-error: true
         uses: mshick/add-pr-comment@ec328af66588ab8f77cdeb2c264f14aba45bbf59 # v3.12.0
         with:
           message-id: code-coverage-comment
