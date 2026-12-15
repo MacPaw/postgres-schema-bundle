@@ -3,11 +3,15 @@
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         bootstrap="tests/bootstrap.php"
         colors="true"
-        xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"
+        xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/12.5/phpunit.xsd"
 >
   <testsuites>
-    <testsuite name="Symfony Messenger Bundle Test Suite">
+    <testsuite name="unit">
       <directory>./tests</directory>
+      <exclude>./tests/Integration</exclude>
+    </testsuite>
+    <testsuite name="integration">
+      <directory>./tests/Integration</directory>
     </testsuite>
   </testsuites>
   <coverage>
