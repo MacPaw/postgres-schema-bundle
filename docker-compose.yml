@@ -13,7 +13,7 @@ services:
       retries: 20
 
   pgbouncer:
-    image: edoburu/pgbouncer:v1.24.1-p1
+    image: edoburu/pgbouncer:v1.26.1-p1
     environment:
       DB_HOST: postgres
       DB_USER: app
